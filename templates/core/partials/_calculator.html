@@ -1,0 +1,47 @@
+<section class="calculator section" aria-labelledby="calculator-title">
+    <div class="calculator__inner container">
+        <h2 class="calculator__title" id="calculator-title">The Way2Protein Math</h2>
+
+        <div class="calculator__grid">
+            <div class="calculator__controls">
+                <label class="calculator__label" for="chapati-slider">
+                    How many chapatis do you eat daily?
+                </label>
+                <div class="calculator__slider-row">
+                    <input
+                        type="range"
+                        id="chapati-slider"
+                        class="calculator__slider"
+                        min="1"
+                        max="10"
+                        value="4"
+                        step="1"
+                        aria-valuemin="1"
+                        aria-valuemax="10"
+                        aria-valuenow="4"
+                        aria-describedby="calculator-highlight"
+                    >
+                    <output class="calculator__count" id="chapati-count" for="chapati-slider">4</output>
+                </div>
+            </div>
+
+            <div class="calculator__results" aria-live="polite" aria-atomic="true">
+                <div class="calculator__readout calculator__readout--regular">
+                    <span class="calculator__readout-label">Regular Atta</span>
+                    <span class="calculator__readout-value" id="regular-protein" data-value="14">14g</span>
+                    <span class="calculator__readout-unit">protein / day</span>
+                </div>
+
+                <div class="calculator__readout calculator__readout--way2">
+                    <span class="calculator__readout-label">Way2Protein</span>
+                    <span class="calculator__readout-value" id="way2-protein" data-value="40">40g</span>
+                    <span class="calculator__readout-unit">protein / day</span>
+                </div>
+            </div>
+
+            <p class="calculator__highlight" id="calculator-highlight">
+                That's <span class="calculator__highlight-value" id="protein-delta" data-value="26">26g</span> more protein every single day!
+            </p>
+        </div>
+    </div>
+</section>

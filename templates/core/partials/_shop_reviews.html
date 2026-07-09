@@ -1,0 +1,68 @@
+{% load static %}
+{# Reviews anchor target — scroll destination from rating link #}
+<section id="shop-reviews" class="shop-reviews" aria-labelledby="shop-reviews-title">
+    <div class="shop-reviews__inner container">
+        <h2 id="shop-reviews-title" class="shop-reviews__title">Customer Reviews</h2>
+        <div class="shop-reviews__summary">
+            <div class="shop-product__stars shop-reviews__stars" aria-label="5 out of 5 stars">
+                {% for star in shop_summary_star_icons %}
+                <img
+                    src="{% if star == 'full' %}{% static 'images/star_full.png' %}{% else %}{% static 'images/star_half.png' %}{% endif %}"
+                    alt=""
+                    class="shop-product__star-img"
+                    width="22"
+                    height="22"
+                    loading="lazy"
+                    decoding="async"
+                >
+                {% endfor %}
+            </div>
+            <p class="shop-reviews__count">Based on 2,299 reviews</p>
+        </div>
+
+        <div class="shop-reviews__marquee" data-shop-reviews-marquee>
+            <div class="shop-reviews__viewport" tabindex="0" aria-label="Customer reviews — hover to pause scrolling">
+                <div class="shop-reviews__track" data-shop-reviews-track>
+                    {% for review in shop_reviews %}
+                    <article class="shop-reviews__card">
+                        <div class="shop-reviews__card-stars shop-product__stars" aria-label="{{ review.stars }} out of 5 stars">
+                            {% for star in review.star_icons %}
+                            <img
+                                src="{% if star == 'full' %}{% static 'images/star_full.png' %}{% else %}{% static 'images/star_half.png' %}{% endif %}"
+                                alt=""
+                                class="shop-product__star-img"
+                                width="16"
+                                height="16"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            {% endfor %}
+                        </div>
+                        <p class="shop-reviews__card-text">"{{ review.text }}"</p>
+                        <p class="shop-reviews__card-author">— {{ review.author }}</p>
+                    </article>
+                    {% endfor %}
+                    {% for review in shop_reviews %}
+                    <article class="shop-reviews__card" aria-hidden="true">
+                        <div class="shop-reviews__card-stars shop-product__stars" aria-hidden="true">
+                            {% for star in review.star_icons %}
+                            <img
+                                src="{% if star == 'full' %}{% static 'images/star_full.png' %}{% else %}{% static 'images/star_half.png' %}{% endif %}"
+                                alt=""
+                                class="shop-product__star-img"
+                                width="16"
+                                height="16"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            {% endfor %}
+                        </div>
+                        <p class="shop-reviews__card-text">"{{ review.text }}"</p>
+                        <p class="shop-reviews__card-author">— {{ review.author }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

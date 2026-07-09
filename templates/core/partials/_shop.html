@@ -1,0 +1,290 @@
+{% load static %}
+<section
+    class="shop-product"
+    aria-labelledby="shop-product-title"
+    data-shop-pricing
+    data-unit-price="{{ unit_price }}"
+    data-apply-coupon-url="{% url 'apply_coupon' %}"
+    data-checkout-url="{% url 'checkout' %}"
+>
+    <div class="shop-product__inner container">
+        {# Mobile-first header: title, price at top #}
+        <header class="shop-product__mobile-header">
+            <h1 id="shop-product-title" class="shop-product__title shop-product__title--mobile">
+                WAY2PROTEIN High Protein CHAPATI | 4x Protein in Every Chapati
+            </h1>
+            <p class="shop-product__price shop-product__price--mobile" data-shop-price aria-label="Price {{ unit_price }} rupees">
+                <span class="shop-product__price-currency">₹</span><span data-price-amount>{{ unit_price }}</span>
+            </p>
+        </header>
+
+        <div class="shop-product__layout">
+            {# Gallery column #}
+            <div class="shop-product__gallery" data-shop-gallery>
+                <div class="shop-product__hero">
+                    <div class="shop-product__hero-backdrop" aria-hidden="true"></div>
+
+                    <span class="shop-product__badge shop-product__badge--gi">Low GI 42</span>
+                    <span class="shop-product__badge shop-product__badge--gmo">GMO Free / Lab Tested</span>
+
+                    <figure class="shop-product__main-figure">
+                        <img
+                            src="{% static shop_gallery_images.0.src %}"
+                            alt="{{ shop_gallery_images.0.alt }}"
+                            class="shop-product__main-image"
+                            id="shop-main-image"
+                            width="800"
+                            height="1000"
+                            decoding="async"
+                            data-shop-main-image
+                        >
+                    </figure>
+
+                    {# Mobile swipe slider (same images, scroll-snap) #}
+                    <div class="shop-product__mobile-slider" data-shop-mobile-slider aria-label="Product image gallery">
+                        {% for image in shop_gallery_images %}
+                        <div class="shop-product__slide">
+                            <img
+                                src="{% static image.src %}"
+                                alt="{{ image.alt }}"
+                                width="800"
+                                height="1000"
+                                decoding="async"
+                                {% if not forloop.first %}loading="lazy"{% endif %}
+                            >
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="shop-product__dots" data-shop-dots role="tablist" aria-label="Gallery slides">
+                        {% for image in shop_gallery_images %}
+                        <button
+                            type="button"
+                            class="shop-product__dot{% if forloop.first %} is-active{% endif %}"
+                            role="tab"
+                            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                            aria-label="Slide {{ forloop.counter }}"
+                            data-slide="{{ forloop.counter0 }}"
+                        ></button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {# Desktop thumbnail row #}
+                <div class="shop-product__thumbs" role="tablist" aria-label="Product thumbnails">
+                    {% for image in shop_gallery_images %}
+                    <button
+                        type="button"
+                        class="shop-product__thumb{% if forloop.first %} is-active{% endif %}"
+                        role="tab"
+                        aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                        aria-controls="shop-main-image"
+                        data-shop-thumb
+                        data-src="{% static image.src %}"
+                        data-alt="{{ image.alt }}"
+                    >
+                        <img
+                            src="{% static image.src %}"
+                            alt=""
+                            width="80"
+                            height="100"
+                            decoding="async"
+                            {% if not forloop.first %}loading="lazy"{% endif %}
+                        >
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {# Details column #}
+            <div class="shop-product__details">
+                <header class="shop-product__desktop-header">
+                    <h1 class="shop-product__title shop-product__title--desktop">
+                        WAY2PROTEIN High Protein CHAPATI | 4x Protein in Every Chapati
+                    </h1>
+                    <div class="shop-product__price-row">
+                        <p class="shop-product__price shop-product__price--desktop" data-shop-price aria-label="Price {{ unit_price }} rupees">
+                            <span class="shop-product__price-currency">₹</span><span data-price-amount>{{ unit_price }}</span>
+                        </p>
+                        <p class="shop-product__stock-inline">
+                            <span class="shop-product__meta-dot" aria-hidden="true"></span>
+                            In stock — ships in 2–4 days
+                        </p>
+                    </div>
+                    <ul class="shop-product__meta shop-product__meta--desktop">
+                        <li class="shop-product__meta-item">Free shipping on all orders</li>
+                    </ul>
+                </header>
+
+                <ul class="shop-product__meta shop-product__meta--mobile">
+                    <li class="shop-product__meta-item shop-product__meta-item--stock">
+                        <span class="shop-product__meta-dot" aria-hidden="true"></span>
+                        In stock — ships in 2–4 days
+                    </li>
+                    <li class="shop-product__meta-item">Free shipping on orders above ₹999</li>
+                </ul>
+
+                <div class="shop-product__coupon" data-shop-coupon>
+                    {% csrf_token %}
+                    <label class="shop-product__coupon-label" for="shop-coupon-code">Have a coupon code?</label>
+                    <div class="shop-product__coupon-form" data-coupon-form>
+                        <input
+                            type="text"
+                            id="shop-coupon-code"
+                            class="shop-product__coupon-input"
+                            name="coupon_code"
+                            placeholder="Enter code"
+                            autocomplete="off"
+                            autocapitalize="characters"
+                            spellcheck="false"
+                            data-coupon-input
+                        >
+                        <button type="button" class="shop-product__coupon-btn" data-coupon-apply>
+                            Apply
+                        </button>
+                    </div>
+                    <p class="shop-product__coupon-applied" data-coupon-applied hidden>
+                        <span class="shop-product__coupon-applied-text">
+                            <span data-coupon-label></span> applied
+                        </span>
+                        <button type="button" class="shop-product__coupon-remove" data-coupon-remove>
+                            Remove
+                        </button>
+                    </p>
+                    <p class="shop-product__coupon-message" data-coupon-message role="alert" hidden></p>
+                    <dl class="shop-product__coupon-summary" data-coupon-summary hidden>
+                        <div class="shop-product__coupon-summary-row">
+                            <dt>Subtotal</dt>
+                            <dd data-coupon-subtotal>₹{{ unit_price }}</dd>
+                        </div>
+                        <div class="shop-product__coupon-summary-row shop-product__coupon-summary-row--discount">
+                            <dt>Discount</dt>
+                            <dd data-coupon-discount>−₹0</dd>
+                        </div>
+                        <div class="shop-product__coupon-summary-row shop-product__coupon-summary-row--total">
+                            <dt>You pay</dt>
+                            <dd data-coupon-total>₹{{ unit_price }}</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="shop-product__purchase shop-product__purchase--desktop">
+                    <div class="shop-product__qty" data-shop-qty>
+                        <button type="button" class="shop-product__qty-btn" data-qty-decrease aria-label="Decrease quantity">−</button>
+                        <label class="sr-only" for="shop-qty-desktop">Quantity</label>
+                        <input type="number" id="shop-qty-desktop" class="shop-product__qty-input" value="1" min="1" max="10" data-qty-input>
+                        <button type="button" class="shop-product__qty-btn" data-qty-increase aria-label="Increase quantity">+</button>
+                    </div>
+                    <button type="button" class="shop-product__btn shop-product__btn--primary" data-buy-now>
+                        Buy Now
+                    </button>
+                </div>
+
+                <p class="shop-product__trust-banner">
+                    Loved by 3,000+ Kitchens
+                </p>
+            </div>
+        </div>
+
+        {% include "core/partials/_milld_difference.html" %}
+
+        {% include "core/partials/_roti_breakdown.html" %}
+
+        {% include "core/partials/_our_ingredients.html" %}
+
+        {% include "core/partials/_protein_upgrade.html" %}
+
+        {# Mobile accordions for detailed info #}
+        <div class="shop-product__accordions" data-shop-accordions>
+            <div class="shop-product__accordion-item">
+                <h2 class="shop-product__accordion-heading">
+                    <button type="button" class="shop-product__accordion-trigger" aria-expanded="false" aria-controls="shop-accordion-info">
+                        Product Information
+                    </button>
+                </h2>
+                <div id="shop-accordion-info" class="shop-product__accordion-panel" aria-hidden="true">
+                    <div class="shop-product__accordion-inner">
+                        <p>MillD High Protein Atta blends premium whole wheat with our protein premix for 4x the protein of regular atta — without changing how your chapatis taste or feel.</p>
+                        <ul>
+                            <li>1 kg family pack</li>
+                            <li>~10g protein per chapati (60g dough)</li>
+                            <li>No added sugar or artificial flavours</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-product__accordion-item">
+                <h2 class="shop-product__accordion-heading">
+                    <button type="button" class="shop-product__accordion-trigger" aria-expanded="false" aria-controls="shop-accordion-nutrition">
+                        Nutritional Facts
+                    </button>
+                </h2>
+                <div id="shop-accordion-nutrition" class="shop-product__accordion-panel" aria-hidden="true">
+                    <div class="shop-product__accordion-inner">
+                        <table class="shop-product__nutrition-table">
+                            <caption class="sr-only">Nutrition per 100g serving</caption>
+                            <tbody>
+                                <tr><th scope="row">Protein</th><td>22 g</td></tr>
+                                <tr><th scope="row">Dietary Fiber</th><td>12 g</td></tr>
+                                <tr><th scope="row">Glycemic Index</th><td>42 (Low)</td></tr>
+                                <tr><th scope="row">Energy</th><td>340 kcal</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-product__accordion-item">
+                <h2 class="shop-product__accordion-heading">
+                    <button type="button" class="shop-product__accordion-trigger" aria-expanded="false" aria-controls="shop-accordion-recipes">
+                        Recipe Ideas
+                    </button>
+                </h2>
+                <div id="shop-accordion-recipes" class="shop-product__accordion-panel" aria-hidden="true">
+                    <div class="shop-product__accordion-inner">
+                        <ul>
+                            <li><strong>Classic phulka</strong> — roll, roast on tawa, puff on flame.</li>
+                            <li><strong>Protein paratha</strong> — stuff with paneer and spices.</li>
+                            <li><strong>Soft roomali</strong> — roll thin, cook on inverted kadai.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-product__accordion-item">
+                <h2 class="shop-product__accordion-heading">
+                    <button type="button" class="shop-product__accordion-trigger" aria-expanded="false" aria-controls="shop-accordion-milestone">
+                        300,000+ Kitchens
+                    </button>
+                </h2>
+                <div id="shop-accordion-milestone" class="shop-product__accordion-panel" aria-hidden="true">
+                    <div class="shop-product__accordion-inner">
+                        <p>Over three lakh Indian households have switched to Way2Protein for everyday meals — more protein in every chapati without changing family routines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {# Mobile sticky purchase bar #}
+    <div class="shop-product__sticky-bar" data-shop-sticky-bar>
+        <div class="shop-product__sticky-top">
+            <p class="shop-product__sticky-price" data-shop-price data-sticky-price aria-label="Price {{ unit_price }} rupees">
+                <span class="shop-product__price-currency">₹</span><span data-price-amount>{{ unit_price }}</span>
+            </p>
+            <div class="shop-product__qty shop-product__qty--sticky" data-shop-qty-sticky>
+                <button type="button" class="shop-product__qty-btn" data-qty-decrease aria-label="Decrease quantity">−</button>
+                <label class="sr-only" for="shop-qty-mobile">Quantity</label>
+                <input type="number" id="shop-qty-mobile" class="shop-product__qty-input" value="1" min="1" max="10" data-qty-input>
+                <button type="button" class="shop-product__qty-btn" data-qty-increase aria-label="Increase quantity">+</button>
+            </div>
+        </div>
+        <div class="shop-product__sticky-actions">
+            <button type="button" class="shop-product__btn shop-product__btn--primary shop-product__btn--sticky" data-buy-now>
+                Buy Now
+            </button>
+        </div>
+    </div>
+</section>

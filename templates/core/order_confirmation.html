@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Order Confirmed | Way2Protein{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/sections/announcement-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/checkout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/footer.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/header.js' %}"></script>
+    <script src="{% static 'js/footer.js' %}"></script>
+{% endblock %}
+
+{% block body_class %}checkout-page checkout-page--confirmation{% endblock %}
+
+{% block announcement %}
+    {% include "core/partials/_announcement_bar.html" %}
+{% endblock %}
+
+{% block site_header %}
+    {% include "core/partials/_header.html" %}
+{% endblock %}
+
+{% block content %}
+<section class="checkout checkout--confirmation" aria-labelledby="confirmation-title">
+    <div class="checkout__inner container">
+        <div class="checkout__confirmation-card">
+            <div class="checkout__confirmation-icon" aria-hidden="true">✓</div>
+            <h1 id="confirmation-title" class="checkout__title">Order Placed!</h1>
+            <p class="checkout__subtitle">
+                Thank you, {{ order.customer_name }}. Your order has been received and is being processed.
+            </p>
+
+            <dl class="checkout__confirmation-details">
+                <div class="checkout__confirmation-row">
+                    <dt>Order Number</dt>
+                    <dd>{{ order.order_number }}</dd>
+                </div>
+                <div class="checkout__confirmation-row">
+                    <dt>Transaction ID</dt>
+                    <dd>{{ order.transaction_id }}</dd>
+                </div>
+                <div class="checkout__confirmation-row">
+                    <dt>Product</dt>
+                    <dd>{{ product_name }}</dd>
+                </div>
+                <div class="checkout__confirmation-row">
+                    <dt>Quantity</dt>
+                    <dd>{{ order.quantity }}</dd>
+                </div>
+                {% if order.coupon %}
+                <div class="checkout__confirmation-row">
+                    <dt>Coupon</dt>
+                    <dd>{{ order.coupon.code }}</dd>
+                </div>
+                {% endif %}
+                <div class="checkout__confirmation-row">
+                    <dt>Delivery Location</dt>
+                    <dd>{{ order.location }}</dd>
+                </div>
+                <div class="checkout__confirmation-row checkout__confirmation-row--total">
+                    <dt>Total Paid</dt>
+                    <dd>₹{{ order.total|floatformat:0 }}</dd>
+                </div>
+            </dl>
+
+            <p class="checkout__confirmation-note">
+                A confirmation will be sent to <strong>{{ order.customer_email }}</strong>.
+                Expected delivery in 2–4 days.
+            </p>
+
+            <a class="checkout__submit checkout__submit--link" href="{% url 'shop' %}">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block site_footer %}
+    {% include "core/partials/_footer.html" %}
+{% endblock %}

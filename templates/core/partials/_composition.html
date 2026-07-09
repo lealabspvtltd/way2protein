@@ -1,0 +1,97 @@
+{% load static %}
+<section class="composition section" aria-label="Product composition breakdown">
+    <div class="composition__inner container">
+        <div class="composition__layout">
+            <div class="composition__visual">
+                <picture>
+                    <source
+                        type="image/svg+xml"
+                        srcset="{% static 'images/composition-chapati-placeholder.svg' %}"
+                    >
+                    <img
+                        src="{% static 'images/composition-chapati-placeholder.svg' %}"
+                        alt="Hands tearing a Way2Protein chapati in half, showing soft texture"
+                        class="composition__image"
+                        width="600"
+                        height="480"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </picture>
+                <span class="composition__badge">80g Protein</span>
+            </div>
+
+            <div class="composition__data">
+                <ul class="composition__list">
+                    <li class="composition__item">
+                        <div class="composition__row">
+                            <span class="composition__label">Whole Wheat Flour</span>
+                            <span class="composition__percent">72%</span>
+                        </div>
+                        <div
+                            class="composition__track"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            aria-label="Whole Wheat Flour 72 percent"
+                        >
+                            <div class="composition__fill" data-percent="72"></div>
+                        </div>
+                    </li>
+
+                    <li class="composition__item">
+                        <div class="composition__row">
+                            <span class="composition__label">Protein Premix</span>
+                            <span class="composition__percent">18%</span>
+                        </div>
+                        <div
+                            class="composition__track"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            aria-label="Protein Premix 18 percent"
+                        >
+                            <div class="composition__fill composition__fill--highlight" data-percent="18"></div>
+                        </div>
+                    </li>
+
+                    <li class="composition__item">
+                        <div class="composition__row">
+                            <span class="composition__label">Fortified Fiber Blend</span>
+                            <span class="composition__percent">7%</span>
+                        </div>
+                        <div
+                            class="composition__track"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            aria-label="Fortified Fiber Blend 7 percent"
+                        >
+                            <div class="composition__fill" data-percent="7"></div>
+                        </div>
+                    </li>
+
+                    <li class="composition__item">
+                        <div class="composition__row">
+                            <span class="composition__label">Essential Minerals</span>
+                            <span class="composition__percent">3%</span>
+                        </div>
+                        <div
+                            class="composition__track"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            aria-label="Essential Minerals 3 percent"
+                        >
+                            <div class="composition__fill" data-percent="3"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

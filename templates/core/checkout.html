@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout | Way2Protein{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/sections/announcement-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/checkout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/footer.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/checkout.js' %}"></script>
+    <script src="{% static 'js/footer.js' %}"></script>
+{% endblock %}
+
+{% block body_class %}checkout-page{% endblock %}
+
+{% block announcement %}
+    {% include "core/partials/_announcement_bar.html" %}
+{% endblock %}
+
+{% block site_header %}{% endblock %}
+
+{% block content %}
+<section class="checkout" aria-labelledby="checkout-title">
+    <div class="checkout__inner container">
+        <header class="checkout__header">
+            <a class="checkout__back-link" href="{% url 'shop' %}">← Back to shop</a>
+            <h1 id="checkout-title" class="checkout__title">Checkout</h1>
+            <p class="checkout__subtitle">Enter your delivery details to complete the order.</p>
+        </header>
+
+        <div class="checkout__layout">
+            <div class="checkout__form-card">
+                {% if form_errors %}
+                <div class="checkout__errors" role="alert">
+                    <ul>
+                        {% for error in form_errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <form class="checkout__form" method="post" action="{% url 'checkout' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="{{ quantity }}">
+                    {% if coupon_code %}
+                    <input type="hidden" name="coupon" value="{{ coupon_code }}">
+                    {% endif %}
+
+                    <h2 class="checkout__form-title">Delivery Details</h2>
+
+                    <div class="checkout__field">
+                        <label for="customer-name">Full Name</label>
+                        <input
+                            id="customer-name"
+                            type="text"
+                            name="customer_name"
+                            value="{{ form_values.customer_name }}"
+                            placeholder="Enter your full name"
+                            maxlength="120"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="checkout__field">
+                        <label for="customer-phone">Phone Number</label>
+                        <div class="checkout__phone-input">
+                            <span class="checkout__phone-prefix" aria-hidden="true">+91</span>
+                            <input
+                                id="customer-phone"
+                                type="tel"
+                                name="customer_phone"
+                                value="{{ form_values.phone_digits }}"
+                                placeholder="98765 43210"
+                                inputmode="numeric"
+                                autocomplete="tel-national"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                required
+                            >
+                        </div>
+                        <p class="checkout__field-hint">10-digit mobile number</p>
+                    </div>
+
+                    <div class="checkout__field">
+                        <label for="customer-email">Email</label>
+                        <input
+                            id="customer-email"
+                            type="email"
+                            name="customer_email"
+                            value="{{ form_values.customer_email }}"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="checkout__field">
+                        <label for="delivery-location">Location to be Delivered</label>
+                        {% if has_delivery_locations %}
+                        <select id="delivery-location" name="location" required>
+                            <option value=""{% if not form_values.location %} selected{% endif %} disabled>
+                                Select delivery location
+                            </option>
+                            {% for location in delivery_locations %}
+                            <option value="{{ location.name }}"{% if form_values.location == location.name %} selected{% endif %}>
+                                {{ location.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        {% else %}
+                        <p class="checkout__field-empty">No delivery locations are available right now. Please check back soon.</p>
+                        {% endif %}
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="checkout__submit"
+                        {% if not has_delivery_locations %}disabled{% endif %}
+                    >
+                        Place Order — ₹{{ total|floatformat:0 }}
+                    </button>
+                </form>
+            </div>
+
+            <aside class="checkout__summary" aria-labelledby="checkout-summary-title">
+                <h2 id="checkout-summary-title" class="checkout__summary-title">Order Summary</h2>
+
+                <article class="checkout__product">
+                    <div class="checkout__product-image-wrap">
+                        <img
+                            src="{% static 'images/shop1.png' %}"
+                            alt="WAY2Protein High Protein Chapati"
+                            class="checkout__product-image"
+                            width="96"
+                            height="120"
+                            decoding="async"
+                        >
+                    </div>
+                    <div class="checkout__product-details">
+                        <h3 class="checkout__product-name">{{ product_name }}</h3>
+                        <p class="checkout__product-meta">Qty: {{ quantity }} × ₹{{ unit_price|floatformat:0 }}</p>
+                    </div>
+                </article>
+
+                <dl class="checkout__totals">
+                    <div class="checkout__totals-row">
+                        <dt>Subtotal</dt>
+                        <dd>₹{{ subtotal|floatformat:0 }}</dd>
+                    </div>
+                    {% if coupon %}
+                    <div class="checkout__totals-row checkout__totals-row--discount">
+                        <dt>Coupon ({{ coupon.code }})</dt>
+                        <dd>−₹{{ discount|floatformat:0 }}</dd>
+                    </div>
+                    {% endif %}
+                    <div class="checkout__totals-row checkout__totals-row--total">
+                        <dt>Total</dt>
+                        <dd>₹{{ total|floatformat:0 }}</dd>
+                    </div>
+                </dl>
+
+                <p class="checkout__note">Free shipping on all orders. Ships in 2–4 days.</p>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block site_footer %}
+    {% include "core/partials/_footer.html" %}
+{% endblock %}

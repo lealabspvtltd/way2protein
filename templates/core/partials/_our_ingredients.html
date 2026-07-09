@@ -1,0 +1,56 @@
+{% load static %}
+<section class="our-ingredients" aria-labelledby="our-ingredients-title">
+    <div class="our-ingredients__inner container">
+        <header class="our-ingredients__header">
+            <h2 id="our-ingredients-title" class="our-ingredients__title">
+                OUR <span class="our-ingredients__title-accent">INGREDIENTS</span>
+            </h2>
+            <p class="our-ingredients__subtitle">
+                We use the naturally protein-rich parts of these ingredients to deliver high protein
+                while keeping the taste and texture you love.
+            </p>
+        </header>
+
+        <div class="our-ingredients__grid">
+            {% for card in our_ingredients_cards %}
+            <article class="our-ingredients__card">
+                <div class="our-ingredients__media">
+                    <img
+                        src="{% static card.image %}"
+                        alt="{{ card.image_alt }}"
+                        class="our-ingredients__image"
+                        width="1254"
+                        height="1254"
+                        decoding="async"
+                        {% if not forloop.first %}loading="lazy"{% endif %}
+                    >
+                    <span class="our-ingredients__badge">{{ card.number }}</span>
+                </div>
+
+                <div class="our-ingredients__body">
+                    <h3 class="our-ingredients__card-title">{{ card.title }}</h3>
+                    <p class="our-ingredients__tagline">{{ card.tagline }}</p>
+
+                    <div class="our-ingredients__footer" aria-hidden="true">
+                        {% if card.icon == 'wheat' %}
+                        <svg class="our-ingredients__icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3c-2 4-3 8-3 12M9 5c-1.5 3-2 6-2 9M15 5c1.5 3 2 6 2 9M7 18h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        {% elif card.icon == 'soya' %}
+                        <svg class="our-ingredients__icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 20V10M12 10c-2-3-5-4-7-3 2 1 4 3 7 3M12 10c2-3 5-4 7-3-2 1-4 3-7 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M8 7c0-2 1.5-3 4-3s4 1 4 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        {% else %}
+                        <svg class="our-ingredients__icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <ellipse cx="9" cy="13" rx="5" ry="3" stroke="currentColor" stroke-width="1.5" transform="rotate(-20 9 13)"/>
+                            <ellipse cx="15" cy="13" rx="5" ry="3" stroke="currentColor" stroke-width="1.5" transform="rotate(20 15 13)"/>
+                        </svg>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

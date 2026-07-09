@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}WAY2PROTEIN High Protein CHAPATI | Way2Protein{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/sections/announcement-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/shop.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/milld-difference.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/roti-breakdown.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/protein-upgrade.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/our-ingredients.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/faq.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/footer.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/header.js' %}"></script>
+    <script src="{% static 'js/shop.js' %}"></script>
+    <script src="{% static 'js/milld-difference.js' %}"></script>
+    <script src="{% static 'js/roti-breakdown.js' %}"></script>
+    <script src="{% static 'js/shop-reviews.js' %}"></script>
+    <script src="{% static 'js/faq.js' %}"></script>
+    <script src="{% static 'js/footer.js' %}"></script>
+{% endblock %}
+
+{% block body_class %}shop-page{% endblock %}
+
+{% block announcement %}
+    {% include "core/partials/_announcement_bar.html" %}
+{% endblock %}
+
+{% block site_header %}
+    {% include "core/partials/_header.html" %}
+{% endblock %}
+
+{% block content %}
+    {% include "core/partials/_shop.html" %}
+    {% include "core/partials/_shop_reviews.html" %}
+    {% include "core/partials/_faq.html" %}
+{% endblock %}
+
+{% block site_footer %}
+    {% include "core/partials/_footer.html" %}
+{% endblock %}

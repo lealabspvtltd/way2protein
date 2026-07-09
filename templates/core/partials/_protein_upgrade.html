@@ -1,0 +1,105 @@
+{% load static %}
+<section class="protein-upgrade" aria-labelledby="protein-upgrade-title">
+    <div class="protein-upgrade__frame">
+        <span class="protein-upgrade__decor protein-upgrade__decor--heart" aria-hidden="true">♥</span>
+        <span class="protein-upgrade__decor protein-upgrade__decor--wheat-left" aria-hidden="true">🌾</span>
+        <span class="protein-upgrade__decor protein-upgrade__decor--wheat-right" aria-hidden="true">🌾</span>
+        <span class="protein-upgrade__decor protein-upgrade__decor--star" aria-hidden="true">✦</span>
+
+        <div class="protein-upgrade__inner container">
+            <div class="protein-upgrade__layout">
+                <div class="protein-upgrade__visual">
+                    <img
+                        src="{% static 'images/shop1.png' %}"
+                        alt="Family enjoying Way2Protein high protein chapati atta"
+                        class="protein-upgrade__image"
+                        width="1254"
+                        height="1254"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </div>
+
+                <div class="protein-upgrade__content">
+                    <h2 id="protein-upgrade-title" class="protein-upgrade__title">
+                        INDIA'S MOST <span class="protein-upgrade__title-accent">AFFORDABLE</span>
+                        PROTEIN <span class="protein-upgrade__title-accent">UPGRADE.</span>
+                    </h2>
+
+                    <div class="protein-upgrade__table" role="table" aria-label="Protein source cost comparison">
+                        <div class="protein-upgrade__table-head" role="row">
+                            <div class="protein-upgrade__th" role="columnheader">SOURCE</div>
+                            <div class="protein-upgrade__th" role="columnheader">QUANTITY</div>
+                            <div class="protein-upgrade__th" role="columnheader">PROTEIN</div>
+                            <div class="protein-upgrade__th protein-upgrade__th--cost" role="columnheader">COST</div>
+                        </div>
+
+                        {% for row in protein_upgrade_rows %}
+                        <div
+                            class="protein-upgrade__row{% if row.is_brand %} protein-upgrade__row--brand{% endif %}"
+                            role="row"
+                        >
+                            <div class="protein-upgrade__cell protein-upgrade__cell--source" role="cell">
+                                <div class="protein-upgrade__source">
+                                    {% if row.icon == 'brand' %}
+                                    <img
+                                        src="{% static 'images/shop1.png' %}"
+                                        alt=""
+                                        class="protein-upgrade__source-thumb"
+                                        width="40"
+                                        height="40"
+                                    >
+                                    {% elif row.icon == 'whey' %}
+                                    <span class="protein-upgrade__source-icon" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                            <rect x="7" y="4" width="10" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                    </span>
+                                    {% elif row.icon == 'paneer' %}
+                                    <span class="protein-upgrade__source-icon" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                            <rect x="5" y="8" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                            <rect x="13" y="8" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                            <rect x="9" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                    </span>
+                                    {% else %}
+                                    <span class="protein-upgrade__source-icon" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                            <ellipse cx="12" cy="14" rx="8" ry="4" stroke="currentColor" stroke-width="1.5"/>
+                                            <ellipse cx="9" cy="10" rx="3" ry="4" stroke="currentColor" stroke-width="1.5"/>
+                                            <ellipse cx="15" cy="10" rx="3" ry="4" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                    </span>
+                                    {% endif %}
+                                    <div class="protein-upgrade__source-text">
+                                        <span class="protein-upgrade__source-name">{{ row.name }}</span>
+                                        {% if row.is_brand %}
+                                        <span class="protein-upgrade__badge">BEST VALUE</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="protein-upgrade__cell protein-upgrade__cell--quantity" role="cell">
+                                <span class="protein-upgrade__quantity-main">{{ row.quantity_main }}</span>
+                                {% if row.quantity_sub %}
+                                <span class="protein-upgrade__quantity-sub">({{ row.quantity_sub }})</span>
+                                {% endif %}
+                            </div>
+                            <div class="protein-upgrade__cell protein-upgrade__cell--protein" role="cell">
+                                <span class="protein-upgrade__protein">{{ row.protein }}</span>
+                            </div>
+                            <div class="protein-upgrade__cell protein-upgrade__cell--cost" role="cell">
+                                <span class="protein-upgrade__cost{% if row.strikethrough %} protein-upgrade__cost--strike{% endif %}{% if row.is_brand %} protein-upgrade__cost--brand{% endif %}">
+                                    {{ row.cost }}
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

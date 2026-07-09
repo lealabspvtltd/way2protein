@@ -1,0 +1,90 @@
+{% load static %}
+<section class="roti-breakdown" id="science" aria-labelledby="roti-breakdown-title">
+    <div class="roti-breakdown__inner container">
+        <h2 id="roti-breakdown-title" class="roti-breakdown__title">
+            EVERY ROTI, <span class="roti-breakdown__title-highlight">BROKEN DOWN.</span>
+        </h2>
+
+        <div class="roti-breakdown__layout">
+            <div class="roti-breakdown__visual">
+                <img
+                    src="{% static 'images/roti-shot.jpg' %}"
+                    alt="Hands breaking a chapati in half"
+                    class="roti-breakdown__image"
+                    width="896"
+                    height="675"
+                    loading="lazy"
+                    decoding="async"
+                >
+                <div class="roti-breakdown__badge" aria-label="46 grams protein per 100 grams">
+                    <span class="roti-breakdown__badge-value">46g</span>
+                    <span class="roti-breakdown__badge-label">PROTEIN / 100G</span>
+                </div>
+            </div>
+
+            <div class="roti-breakdown__data">
+                <ul class="roti-breakdown__list">
+                    <li class="roti-breakdown__item">
+                        <div class="roti-breakdown__row">
+                            <span class="roti-breakdown__label">
+                                <span class="roti-breakdown__dot roti-breakdown__dot--brown" aria-hidden="true"></span>
+                                WHOLE WHEAT + WHEAT PROTEIN
+                            </span>
+                            <span class="roti-breakdown__percent">60%</span>
+                        </div>
+                        <div
+                            class="roti-breakdown__track"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            aria-label="Whole wheat and wheat protein 60 percent"
+                        >
+                            <div class="roti-breakdown__fill roti-breakdown__fill--brown" data-percent="60"></div>
+                        </div>
+                    </li>
+
+                    <li class="roti-breakdown__item">
+                        <div class="roti-breakdown__row">
+                            <span class="roti-breakdown__label">
+                                <span class="roti-breakdown__dot roti-breakdown__dot--brown" aria-hidden="true"></span>
+                                SOYA FRACTION
+                            </span>
+                            <span class="roti-breakdown__percent">30%</span>
+                        </div>
+                        <div
+                            class="roti-breakdown__track"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            aria-label="Soya fraction 30 percent"
+                        >
+                            <div class="roti-breakdown__fill roti-breakdown__fill--brown" data-percent="30"></div>
+                        </div>
+                    </li>
+
+                    <li class="roti-breakdown__item">
+                        <div class="roti-breakdown__row">
+                            <span class="roti-breakdown__label">
+                                <span class="roti-breakdown__dot roti-breakdown__dot--gold" aria-hidden="true"></span>
+                                PEANUT FRACTION
+                            </span>
+                            <span class="roti-breakdown__percent">10%</span>
+                        </div>
+                        <div
+                            class="roti-breakdown__track"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            aria-label="Peanut fraction 10 percent"
+                        >
+                            <div class="roti-breakdown__fill roti-breakdown__fill--gold" data-percent="10"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

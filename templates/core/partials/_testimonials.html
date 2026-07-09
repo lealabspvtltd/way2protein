@@ -1,0 +1,159 @@
+{% load static %}
+<section class="testimonials section" aria-labelledby="testimonials-title">
+    <div class="testimonials__inner container">
+        <h2 class="sr-only" id="testimonials-title">Customer testimonials</h2>
+
+        <div class="testimonials__layout">
+            <div class="testimonials__milestone">
+                <p class="testimonials__number">300,000+</p>
+                <p class="testimonials__tagline">HOMES MADE THE SWITCH!</p>
+            </div>
+
+            <div class="testimonials__carousel" data-testimonials-carousel>
+                <button
+                    type="button"
+                    class="testimonials__arrow testimonials__arrow--prev"
+                    aria-label="Previous review"
+                    data-carousel-prev
+                >
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <div class="testimonials__viewport" tabindex="0" aria-label="Customer reviews carousel">
+                    <div class="testimonials__track" data-carousel-track>
+                        <article class="testimonials__card">
+                            <div class="testimonials__stars" aria-label="5 out of 5 stars">
+                                {% for i in "12345" %}
+                                <svg class="testimonials__star" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.2 5.5L18 8.3l-4.5 3.8 1.4 5.7L10 14.8 5.1 17.8l1.4-5.7L2 8.3l5.8-.8L10 2Z" fill="currentColor"/></svg>
+                                {% endfor %}
+                            </div>
+                            <blockquote class="testimonials__quote">
+                                <p>I'm done with chalky protein shakes. Way2Protein chapatis fit our family dinner perfectly.</p>
+                            </blockquote>
+                            <footer class="testimonials__footer">
+                                <button
+                                    type="button"
+                                    class="testimonials__video-thumb"
+                                    data-video-open
+                                    data-video-title="Review from Priya M."
+                                    data-video-url=""
+                                    aria-label="Play video review from Priya M."
+                                >
+                                    <span class="testimonials__thumb-placeholder" aria-hidden="true"></span>
+                                    <span class="testimonials__play" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                            <circle cx="14" cy="14" r="14" fill="#00AEEF"/>
+                                            <path d="M12 9.5v9l7-4.5-7-4.5Z" fill="#FFFFFF"/>
+                                        </svg>
+                                    </span>
+                                </button>
+                                <cite class="testimonials__name">Priya M.</cite>
+                            </footer>
+                        </article>
+
+                        <article class="testimonials__card">
+                            <div class="testimonials__stars" aria-label="5 out of 5 stars">
+                                {% for i in "12345" %}
+                                <svg class="testimonials__star" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.2 5.5L18 8.3l-4.5 3.8 1.4 5.7L10 14.8 5.1 17.8l1.4-5.7L2 8.3l5.8-.8L10 2Z" fill="currentColor"/></svg>
+                                {% endfor %}
+                            </div>
+                            <blockquote class="testimonials__quote">
+                                <p>My kids can't tell the difference from regular chapati, but I know they're getting more protein every day.</p>
+                            </blockquote>
+                            <footer class="testimonials__footer">
+                                <div class="testimonials__avatar" aria-hidden="true">RK</div>
+                                <cite class="testimonials__name">Rahul K.</cite>
+                            </footer>
+                        </article>
+
+                        <article class="testimonials__card">
+                            <div class="testimonials__stars" aria-label="5 out of 5 stars">
+                                {% for i in "12345" %}
+                                <svg class="testimonials__star" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.2 5.5L18 8.3l-4.5 3.8 1.4 5.7L10 14.8 5.1 17.8l1.4-5.7L2 8.3l5.8-.8L10 2Z" fill="currentColor"/></svg>
+                                {% endfor %}
+                            </div>
+                            <blockquote class="testimonials__quote">
+                                <p>Finally, protein that doesn't feel like a supplement — just our normal meals, upgraded.</p>
+                            </blockquote>
+                            <footer class="testimonials__footer">
+                                <button
+                                    type="button"
+                                    class="testimonials__video-thumb"
+                                    data-video-open
+                                    data-video-title="Review from Ananya S."
+                                    data-video-url=""
+                                    aria-label="Play video review from Ananya S."
+                                >
+                                    <span class="testimonials__thumb-placeholder" aria-hidden="true"></span>
+                                    <span class="testimonials__play" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                            <circle cx="14" cy="14" r="14" fill="#00AEEF"/>
+                                            <path d="M12 9.5v9l7-4.5-7-4.5Z" fill="#FFFFFF"/>
+                                        </svg>
+                                    </span>
+                                </button>
+                                <cite class="testimonials__name">Ananya S.</cite>
+                            </footer>
+                        </article>
+
+                        <article class="testimonials__card">
+                            <div class="testimonials__stars" aria-label="5 out of 5 stars">
+                                {% for i in "12345" %}
+                                <svg class="testimonials__star" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.2 5.5L18 8.3l-4.5 3.8 1.4 5.7L10 14.8 5.1 17.8l1.4-5.7L2 8.3l5.8-.8L10 2Z" fill="currentColor"/></svg>
+                                {% endfor %}
+                            </div>
+                            <blockquote class="testimonials__quote">
+                                <p>The math sold me on the website — but the taste and texture are what kept us coming back.</p>
+                            </blockquote>
+                            <footer class="testimonials__footer">
+                                <div class="testimonials__avatar" aria-hidden="true">VD</div>
+                                <cite class="testimonials__name">Vikram D.</cite>
+                            </footer>
+                        </article>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="testimonials__arrow testimonials__arrow--next"
+                    aria-label="Next review"
+                    data-carousel-next
+                >
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <div class="testimonials__dots" role="tablist" aria-label="Review slides" data-carousel-dots></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonials-modal" id="testimonials-modal" role="dialog" aria-modal="true" aria-labelledby="testimonials-modal-title" hidden>
+        <div class="testimonials-modal__backdrop" data-video-close></div>
+        <div class="testimonials-modal__dialog">
+            <h3 class="testimonials-modal__title" id="testimonials-modal-title">Customer review</h3>
+            <button type="button" class="testimonials-modal__close" data-video-close aria-label="Close video">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="testimonials-modal__body">
+                <video
+                    class="testimonials-modal__video"
+                    controls
+                    playsinline
+                    preload="none"
+                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect fill='%231a365d' width='16' height='9'/%3E%3C/svg%3E"
+                >
+                    <p>Your browser does not support embedded video.</p>
+                </video>
+                <p class="testimonials-modal__placeholder" data-video-fallback>
+                    Video review placeholder — replace with your customer testimonial video.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

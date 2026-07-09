@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Payment | Way2Protein{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/sections/announcement-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/checkout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/footer.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="{% static 'js/checkout-payment.js' %}"></script>
+    <script src="{% static 'js/footer.js' %}"></script>
+{% endblock %}
+
+{% block body_class %}checkout-page{% endblock %}
+
+{% block announcement %}
+    {% include "core/partials/_announcement_bar.html" %}
+{% endblock %}
+
+{% block site_header %}{% endblock %}
+
+{% block content %}
+<section
+    class="checkout checkout--payment"
+    aria-labelledby="payment-title"
+    data-checkout-payment
+    data-order-number="{{ order.order_number }}"
+    data-razorpay-key="{{ razorpay_key_id }}"
+    data-razorpay-order-id="{{ razorpay_order_id }}"
+    data-amount-paise="{{ amount_paise }}"
+    data-product-name="{{ product_name }}"
+    data-customer-name="{{ order.customer_name }}"
+    data-customer-email="{{ order.customer_email }}"
+    data-customer-phone="{{ order.customer_phone }}"
+    data-verify-url="{{ payment_verify_url }}"
+>
+    <div class="checkout__inner container">
+        {% csrf_token %}
+        <header class="checkout__header">
+            <a class="checkout__back-link" href="{% url 'checkout' %}?quantity={{ order.quantity }}">← Back to checkout</a>
+            <h1 id="payment-title" class="checkout__title">Complete Payment</h1>
+            <p class="checkout__subtitle">Order {{ order.order_number }} is ready for payment.</p>
+        </header>
+
+        <div class="checkout__layout checkout__layout--payment">
+            <div class="checkout__form-card">
+                <h2 class="checkout__form-title">Delivery Details</h2>
+                <dl class="checkout__confirmation-details checkout__confirmation-details--inline">
+                    <div class="checkout__confirmation-row">
+                        <dt>Full Name</dt>
+                        <dd>{{ order.customer_name }}</dd>
+                    </div>
+                    <div class="checkout__confirmation-row">
+                        <dt>Phone</dt>
+                        <dd>{{ order.customer_phone }}</dd>
+                    </div>
+                    <div class="checkout__confirmation-row">
+                        <dt>Email</dt>
+                        <dd>{{ order.customer_email }}</dd>
+                    </div>
+                    <div class="checkout__confirmation-row">
+                        <dt>Delivery Location</dt>
+                        <dd>{{ order.location }}</dd>
+                    </div>
+                </dl>
+
+                <p class="checkout__payment-note">
+                    Click below to open Razorpay and pay securely with UPI, card, or netbanking.
+                </p>
+
+                <p class="checkout__payment-error" id="payment-error" role="alert" hidden></p>
+
+                <button type="button" class="checkout__submit" id="razorpay-pay-btn">
+                    Pay ₹{{ order.total|floatformat:0 }}
+                </button>
+            </div>
+
+            <aside class="checkout__summary" aria-labelledby="payment-summary-title">
+                <h2 id="payment-summary-title" class="checkout__summary-title">Order Summary</h2>
+
+                <article class="checkout__product">
+                    <div class="checkout__product-image-wrap">
+                        <img
+                            src="{% static 'images/shop1.png' %}"
+                            alt="WAY2Protein High Protein Chapati"
+                            class="checkout__product-image"
+                            width="96"
+                            height="120"
+                            decoding="async"
+                        >
+                    </div>
+                    <div class="checkout__product-details">
+                        <h3 class="checkout__product-name">{{ product_name }}</h3>
+                        <p class="checkout__product-meta">Qty: {{ order.quantity }} × ₹{{ order.unit_price|floatformat:0 }}</p>
+                    </div>
+                </article>
+
+                <dl class="checkout__totals">
+                    <div class="checkout__totals-row">
+                        <dt>Subtotal</dt>
+                        <dd>₹{{ order.subtotal|floatformat:0 }}</dd>
+                    </div>
+                    {% if order.coupon %}
+                    <div class="checkout__totals-row checkout__totals-row--discount">
+                        <dt>Coupon ({{ order.coupon.code }})</dt>
+                        <dd>−₹{{ order.discount|floatformat:0 }}</dd>
+                    </div>
+                    {% endif %}
+                    <div class="checkout__totals-row checkout__totals-row--total">
+                        <dt>Total</dt>
+                        <dd>₹{{ order.total|floatformat:0 }}</dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block site_footer %}
+    {% include "core/partials/_footer.html" %}
+{% endblock %}

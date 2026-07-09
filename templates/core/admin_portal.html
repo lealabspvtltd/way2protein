@@ -1,0 +1,761 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Admin Dashboard | Way2Protein</title>
+    <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}">
+</head>
+<body class="admin-dashboard">
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+        <div class="admin-sidebar__top">
+            <button
+                type="button"
+                class="admin-sidebar__burger"
+                id="admin-sidebar-toggle"
+                aria-expanded="true"
+                aria-controls="admin-sidebar"
+                aria-label="Toggle navigation menu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <p class="admin-sidebar__brand">Way2Protein</p>
+        </div>
+
+        <nav class="admin-sidebar__nav">
+            <button
+                type="button"
+                class="admin-sidebar__link{% if active_section != 'coupons' and active_section != 'delivery_locations' %} is-active{% endif %}"
+                data-admin-section="orders"
+                {% if active_section != 'coupons' and active_section != 'delivery_locations' %}aria-current="page"{% endif %}
+            >
+                <span class="admin-sidebar__link-icon" aria-hidden="true">📦</span>
+                <span class="admin-sidebar__link-text">Orders</span>
+            </button>
+            <button
+                type="button"
+                class="admin-sidebar__link{% if active_section == 'coupons' %} is-active{% endif %}"
+                data-admin-section="coupons"
+                {% if active_section == 'coupons' %}aria-current="page"{% endif %}
+            >
+                <span class="admin-sidebar__link-icon" aria-hidden="true">🏷️</span>
+                <span class="admin-sidebar__link-text">Coupon Codes</span>
+            </button>
+            <button
+                type="button"
+                class="admin-sidebar__link{% if active_section == 'delivery_locations' %} is-active{% endif %}"
+                data-admin-section="delivery_locations"
+                {% if active_section == 'delivery_locations' %}aria-current="page"{% endif %}
+            >
+                <span class="admin-sidebar__link-icon" aria-hidden="true">📍</span>
+                <span class="admin-sidebar__link-text">Delivery Location</span>
+            </button>
+        </nav>
+
+        <div class="admin-sidebar__footer">
+            <p class="admin-sidebar__user">{{ admin_email }}</p>
+            <form action="{% url 'admin_logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="admin-sidebar__logout">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="admin-main" id="admin-main">
+        <header class="admin-main__header">
+            <h1 class="admin-main__title" id="admin-section-title">Orders</h1>
+            <p class="admin-main__subtitle" id="admin-section-subtitle">
+                View and manage customer orders.
+            </p>
+        </header>
+
+        <section
+            class="admin-panel{% if active_section != 'coupons' and active_section != 'delivery_locations' %} is-active{% endif %}"
+            id="admin-panel-orders"
+            data-admin-panel="orders"
+            {% if active_section == 'coupons' or active_section == 'delivery_locations' %}hidden{% endif %}
+            aria-labelledby="admin-section-title"
+        >
+            <div class="admin-card">
+                <div class="admin-card__header">
+                    <h2 class="admin-card__title">All Orders</h2>
+                    <span class="admin-card__count">{{ orders_total_count }} total</span>
+                </div>
+
+                <form class="admin-filters" method="get" action="{% url 'admin_portal' %}">
+                    <input type="hidden" name="section" value="orders">
+
+                    <div class="admin-filters__search">
+                        <label class="sr-only" for="orders-search">Search orders</label>
+                        <input
+                            id="orders-search"
+                            type="search"
+                            name="q"
+                            value="{{ order_filters.q }}"
+                            placeholder="Search by order, transaction ID, customer, delivery location, coupon, or status"
+                        >
+                    </div>
+
+                    <div class="admin-filters__controls">
+                        <div class="admin-filters__field">
+                            <label for="orders-status">Status</label>
+                            <select id="orders-status" name="status">
+                                <option value="">All statuses</option>
+                                {% for value, label in order_status_choices %}
+                                <option value="{{ value }}"{% if order_filters.status == value %} selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="admin-filters__field">
+                            <label for="orders-date-from">From</label>
+                            <input
+                                id="orders-date-from"
+                                type="date"
+                                name="date_from"
+                                value="{{ order_filters.date_from }}"
+                            >
+                        </div>
+
+                        <div class="admin-filters__field">
+                            <label for="orders-date-to">To</label>
+                            <input
+                                id="orders-date-to"
+                                type="date"
+                                name="date_to"
+                                value="{{ order_filters.date_to }}"
+                            >
+                        </div>
+
+                        <div class="admin-filters__actions">
+                            <button type="submit" class="admin-filters__apply">Apply</button>
+                            {% if has_active_order_filters %}
+                            <a class="admin-filters__clear" href="{% url 'admin_portal' %}?section=orders">Clear</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </form>
+
+                {% if orders_page %}
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Order</th>
+                                <th scope="col">Transaction ID</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Delivery Location</th>
+                                <th scope="col">Qty</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Coupon</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders_page %}
+                            <tr>
+                                <td data-label="Order">{{ order.order_number }}</td>
+                                <td data-label="Transaction ID">{{ order.transaction_id }}</td>
+                                <td data-label="Customer">
+                                    <strong>{{ order.customer_name }}</strong>
+                                    <span class="admin-table__muted">
+                                        {% if order.customer_phone %}
+                                        {{ order.customer_phone }}
+                                        {% else %}
+                                        —
+                                        {% endif %}
+                                    </span>
+                                </td>
+                                <td data-label="Delivery Location">
+                                    {% if order.location %}
+                                    {{ order.location }}
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </td>
+                                <td data-label="Qty">{{ order.quantity }}</td>
+                                <td data-label="Total">₹{{ order.total|floatformat:0 }}</td>
+                                <td data-label="Coupon">
+                                    {% if order.coupon %}
+                                    {{ order.coupon.code }}
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </td>
+                                <td data-label="Status">
+                                    <div class="admin-status-cell">
+                                        <span class="admin-status admin-status--{{ order.status }}">
+                                            {{ order.get_status_display }}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            class="admin-status-action"
+                                            title="Edit status"
+                                            aria-label="Edit status for {{ order.order_number }}"
+                                            data-status-edit-btn
+                                            data-order-id="{{ order.id }}"
+                                            data-order-number="{{ order.order_number }}"
+                                            data-current-status="{{ order.status }}"
+                                        >✎</button>
+                                        <button
+                                            type="button"
+                                            class="admin-status-action admin-status-action--history"
+                                            title="View status history"
+                                            aria-label="View status history for {{ order.order_number }}"
+                                            data-status-history-btn
+                                            data-order-number="{{ order.order_number }}"
+                                            data-history-url="{% url 'admin_order_history' order.id %}"
+                                        >History</button>
+                                    </div>
+                                </td>
+                                <td data-label="Date">{{ order.created_at|date:"d M Y" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td class="admin-empty" colspan="9">
+                                    {% if has_active_order_filters %}
+                                    No orders match your filters.
+                                    {% else %}
+                                    No orders yet.
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <nav class="admin-pagination" aria-label="Orders pagination">
+                    <p class="admin-pagination__summary">
+                        {% if orders_total_count %}
+                        Showing {{ orders_page.start_index }}–{{ orders_page.end_index }} of {{ orders_total_count }}
+                        {% else %}
+                        No entries to display
+                        {% endif %}
+                    </p>
+
+                    <div class="admin-pagination__controls">
+                        <form class="admin-pagination__per-page" method="get" action="{% url 'admin_portal' %}" id="orders-per-page-form">
+                            <input type="hidden" name="section" value="orders">
+                            {% if order_filters.q %}
+                            <input type="hidden" name="q" value="{{ order_filters.q }}">
+                            {% endif %}
+                            {% if order_filters.status %}
+                            <input type="hidden" name="status" value="{{ order_filters.status }}">
+                            {% endif %}
+                            {% if order_filters.date_from %}
+                            <input type="hidden" name="date_from" value="{{ order_filters.date_from }}">
+                            {% endif %}
+                            {% if order_filters.date_to %}
+                            <input type="hidden" name="date_to" value="{{ order_filters.date_to }}">
+                            {% endif %}
+                            <label for="orders-per-page">Show</label>
+                            <select id="orders-per-page" name="per_page" aria-label="Entries per page">
+                                {% for size in orders_per_page_choices %}
+                                <option value="{{ size }}"{% if orders_per_page == size %} selected{% endif %}>{{ size }}</option>
+                                {% endfor %}
+                            </select>
+                            <span>entries</span>
+                        </form>
+
+                        <div class="admin-pagination__links">
+                            {% if orders_page.has_previous %}
+                            <a class="admin-pagination__btn" href="?{{ orders_query }}&page={{ orders_page.previous_page_number }}">Previous</a>
+                            {% else %}
+                            <span class="admin-pagination__btn is-disabled" aria-disabled="true">Previous</span>
+                            {% endif %}
+
+                            <span class="admin-pagination__current">
+                                Page {{ orders_page.number }} of {{ orders_page.paginator.num_pages|default:1 }}
+                            </span>
+
+                            {% if orders_page.has_next %}
+                            <a class="admin-pagination__btn" href="?{{ orders_query }}&page={{ orders_page.next_page_number }}">Next</a>
+                            {% else %}
+                            <span class="admin-pagination__btn is-disabled" aria-disabled="true">Next</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </nav>
+                {% else %}
+                <p class="admin-empty">No orders yet.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section
+            class="admin-panel{% if active_section == 'coupons' %} is-active{% endif %}"
+            id="admin-panel-coupons"
+            data-admin-panel="coupons"
+            {% if active_section != 'coupons' %}hidden{% endif %}
+            aria-labelledby="admin-section-title"
+        >
+            <div class="admin-card">
+                <div class="admin-card__header">
+                    <h2 class="admin-card__title">Coupon Codes</h2>
+                    <div class="admin-card__header-actions">
+                        <span class="admin-card__count">{{ coupons|length }} total</span>
+                        <button type="button" class="admin-card__action-btn" id="create-coupon-btn">
+                            + Create Coupon
+                        </button>
+                    </div>
+                </div>
+
+                <form class="admin-filters" method="get" action="{% url 'admin_portal' %}">
+                    <input type="hidden" name="section" value="coupons">
+
+                    <div class="admin-filters__search">
+                        <label class="sr-only" for="coupons-search">Search coupons</label>
+                        <input
+                            id="coupons-search"
+                            type="search"
+                            name="cq"
+                            value="{{ coupon_filters.cq }}"
+                            placeholder="Search by coupon code, discount, min order, or status"
+                        >
+                    </div>
+
+                    <div class="admin-filters__controls admin-filters__controls--coupons">
+                        <div class="admin-filters__field">
+                            <label for="coupons-status">Status</label>
+                            <select id="coupons-status" name="cstatus">
+                                <option value="">All statuses</option>
+                                <option value="active"{% if coupon_filters.cstatus == 'active' %} selected{% endif %}>Active</option>
+                                <option value="deactive"{% if coupon_filters.cstatus == 'deactive' %} selected{% endif %}>Deactive</option>
+                            </select>
+                        </div>
+                        <div class="admin-filters__field">
+                            <label for="coupons-date-from">From</label>
+                            <input id="coupons-date-from" type="date" name="cdate_from" value="{{ coupon_filters.cdate_from }}">
+                        </div>
+                        <div class="admin-filters__field">
+                            <label for="coupons-date-to">To</label>
+                            <input id="coupons-date-to" type="date" name="cdate_to" value="{{ coupon_filters.cdate_to }}">
+                        </div>
+                        <div class="admin-filters__actions">
+                            <button type="submit" class="admin-filters__apply">Apply</button>
+                            {% if has_active_coupon_filters %}
+                            <a class="admin-filters__clear" href="{% url 'admin_portal' %}?section=coupons">Clear</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </form>
+
+                {% if coupons %}
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Code</th>
+                                <th scope="col">Discount (%)</th>
+                                <th scope="col">Discount (₹)</th>
+                                <th scope="col">Min Order</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Valid Until</th>
+                                <th scope="col">Created</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for coupon in coupons %}
+                            <tr>
+                                <td data-label="Code"><strong>{{ coupon.code }}</strong></td>
+                                <td data-label="Discount (%)">
+                                    {% if coupon.discount_type == 'percent' %}
+                                    {{ coupon.discount_value|floatformat:0 }}%
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </td>
+                                <td data-label="Discount (₹)">
+                                    {% if coupon.discount_type == 'fixed' %}
+                                    ₹{{ coupon.discount_value|floatformat:0 }}
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </td>
+                                <td data-label="Min Order">₹{{ coupon.min_order_value|floatformat:0 }}</td>
+                                <td data-label="Status">
+                                    <div class="admin-status-cell">
+                                        {% if coupon.is_active %}
+                                        <span class="admin-status admin-status--active">Active</span>
+                                        {% else %}
+                                        <span class="admin-status admin-status--inactive">Deactive</span>
+                                        {% endif %}
+                                        <button
+                                            type="button"
+                                            class="admin-status-action"
+                                            title="Edit coupon status"
+                                            aria-label="Edit status for coupon {{ coupon.code }}"
+                                            data-coupon-status-edit-btn
+                                            data-coupon-id="{{ coupon.id }}"
+                                            data-coupon-code="{{ coupon.code }}"
+                                            data-coupon-status="{% if coupon.is_active %}active{% else %}deactive{% endif %}"
+                                        >✎</button>
+                                    </div>
+                                </td>
+                                <td data-label="Valid Until">
+                                    <div class="admin-status-cell">
+                                        {% if coupon.valid_until %}
+                                        {{ coupon.valid_until|date:"d M Y" }}
+                                        {% else %}
+                                        No expiry
+                                        {% endif %}
+                                        <button
+                                            type="button"
+                                            class="admin-status-action"
+                                            title="Edit coupon expiry"
+                                            aria-label="Edit expiry for coupon {{ coupon.code }}"
+                                            data-coupon-expiry-edit-btn
+                                            data-coupon-id="{{ coupon.id }}"
+                                            data-coupon-code="{{ coupon.code }}"
+                                            data-coupon-expiry="{% if coupon.valid_until %}{{ coupon.valid_until|date:'Y-m-d' }}{% endif %}"
+                                        >✎</button>
+                                    </div>
+                                </td>
+                                <td data-label="Created">{{ coupon.created_at|date:"d M Y" }}</td>
+                                <td data-label="Action">
+                                    <form method="post" action="{% url 'admin_delete_coupon' coupon.id %}" onsubmit="return confirm('Delete coupon {{ coupon.code }}?');">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="return_query" value="{{ current_coupons_query }}">
+                                        <button type="submit" class="admin-table__delete-btn">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="admin-empty">No coupon codes yet.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section
+            class="admin-panel{% if active_section == 'delivery_locations' %} is-active{% endif %}"
+            id="admin-panel-delivery-locations"
+            data-admin-panel="delivery_locations"
+            {% if active_section != 'delivery_locations' %}hidden{% endif %}
+            aria-labelledby="admin-section-title"
+        >
+            <div class="admin-card">
+                <div class="admin-card__header">
+                    <h2 class="admin-card__title">Delivery Locations</h2>
+                    <div class="admin-card__header-actions">
+                        <span class="admin-card__count">{{ delivery_locations|length }} locations</span>
+                        <button type="button" class="admin-card__action-btn" id="create-location-btn">
+                            + Create Location
+                        </button>
+                    </div>
+                </div>
+
+                <form class="admin-filters" method="get" action="{% url 'admin_portal' %}">
+                    <input type="hidden" name="section" value="delivery_locations">
+                    <div class="admin-filters__search">
+                        <label class="sr-only" for="delivery-locations-search">Search delivery locations</label>
+                        <input
+                            id="delivery-locations-search"
+                            type="search"
+                            name="dlq"
+                            value="{{ delivery_location_filters.dlq }}"
+                            placeholder="Search delivery location"
+                        >
+                    </div>
+                    <div class="admin-filters__actions">
+                        <button type="submit" class="admin-filters__apply">Search</button>
+                        {% if has_active_delivery_location_filters %}
+                        <a class="admin-filters__clear" href="{% url 'admin_portal' %}?section=delivery_locations">Clear</a>
+                        {% endif %}
+                    </div>
+                </form>
+
+                {% if delivery_locations %}
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Delivery Location</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for location in delivery_locations %}
+                            <tr>
+                                <td data-label="Delivery Location">{{ location.location }}</td>
+                                <td data-label="Status">
+                                    <div class="admin-status-cell">
+                                        {% if location.is_active %}
+                                        <span class="admin-status admin-status--active">Active</span>
+                                        {% else %}
+                                        <span class="admin-status admin-status--inactive">Deactive</span>
+                                        {% endif %}
+                                        <button
+                                            type="button"
+                                            class="admin-status-action"
+                                            title="Edit location status"
+                                            aria-label="Edit status for location {{ location.location }}"
+                                            data-location-status-edit-btn
+                                            data-location-id="{{ location.id }}"
+                                            data-location-name="{{ location.location }}"
+                                            data-location-status="{% if location.is_active %}active{% else %}deactive{% endif %}"
+                                        >✎</button>
+                                    </div>
+                                </td>
+                                <td data-label="Action">
+                                    <div class="admin-table__actions">
+                                        <a
+                                            class="admin-table__view-btn"
+                                            href="{% url 'admin_portal' %}?section=orders&q={{ location.location|urlencode }}"
+                                        >View</a>
+                                        <form method="post" action="{% url 'admin_delete_delivery_location' location.id %}" onsubmit="return confirm('Delete location {{ location.location }}?');">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="return_query" value="{{ current_delivery_locations_query }}">
+                                            <button type="submit" class="admin-table__delete-btn">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="admin-empty">No delivery locations yet.</p>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <div class="admin-modal" id="status-edit-modal" hidden>
+        <div class="admin-modal__backdrop" data-modal-close></div>
+        <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="status-edit-title">
+            <button type="button" class="admin-modal__close" aria-label="Close" data-modal-close>&times;</button>
+            <h3 id="status-edit-title" class="admin-modal__title">Update Order Status</h3>
+            <p class="admin-modal__subtitle" id="status-edit-order-label"></p>
+            <form id="status-edit-form" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="return_query" value="{{ current_orders_query }}">
+                <div class="admin-modal__field">
+                    <label for="status-select">Status</label>
+                    <select id="status-select" name="status" required>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="refund">Refund</option>
+                    </select>
+                </div>
+                <div class="admin-modal__field">
+                    <label for="status-note">Note</label>
+                    <textarea
+                        id="status-note"
+                        name="note"
+                        rows="4"
+                        placeholder="Add note about this update"
+                    ></textarea>
+                </div>
+                <div class="admin-modal__actions">
+                    <button type="button" class="admin-modal__btn admin-modal__btn--ghost" data-modal-close>Cancel</button>
+                    <button type="submit" class="admin-modal__btn">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-modal" id="status-history-modal" hidden>
+        <div class="admin-modal__backdrop" data-history-modal-close></div>
+        <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="status-history-title">
+            <button type="button" class="admin-modal__close" aria-label="Close" data-history-modal-close>&times;</button>
+            <h3 id="status-history-title" class="admin-modal__title">Status History</h3>
+            <p class="admin-modal__subtitle" id="status-history-order-label"></p>
+            <div id="status-history-content" class="admin-history-list"></div>
+        </div>
+    </div>
+
+    <div class="admin-modal" id="delivery-location-modal" hidden>
+        <div class="admin-modal__backdrop" data-location-modal-close></div>
+        <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="delivery-location-title">
+            <button type="button" class="admin-modal__close" aria-label="Close" data-location-modal-close>&times;</button>
+            <h3 id="delivery-location-title" class="admin-modal__title">Create Delivery Location</h3>
+            <p class="admin-modal__subtitle">Add a new location to appear in the delivery locations page.</p>
+            <form method="post" action="{% url 'admin_create_delivery_location' %}">
+                {% csrf_token %}
+                <div class="admin-modal__field">
+                    <label for="delivery-location-name">Location Name</label>
+                    <input
+                        id="delivery-location-name"
+                        name="location_name"
+                        type="text"
+                        placeholder="e.g. Fitness4Ever, Kakkanad"
+                        maxlength="160"
+                        required
+                    >
+                </div>
+                <div class="admin-modal__actions">
+                    <button type="button" class="admin-modal__btn admin-modal__btn--ghost" data-location-modal-close>Cancel</button>
+                    <button type="submit" class="admin-modal__btn">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-modal" id="coupon-modal" hidden>
+        <div class="admin-modal__backdrop" data-coupon-modal-close></div>
+        <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="coupon-modal-title">
+            <button type="button" class="admin-modal__close" aria-label="Close" data-coupon-modal-close>&times;</button>
+            <h3 id="coupon-modal-title" class="admin-modal__title">Create Coupon Code</h3>
+            <p class="admin-modal__subtitle">Add a new coupon for checkout discounts.</p>
+            <form method="post" action="{% url 'admin_create_coupon' %}">
+                {% csrf_token %}
+                <div class="admin-modal__field">
+                    <label for="coupon-code">Coupon Code</label>
+                    <input id="coupon-code" name="code" type="text" maxlength="32" placeholder="e.g. NEW10" required>
+                </div>
+                <div class="admin-modal__field">
+                    <label for="coupon-discount-type">Discount Type</label>
+                    <select id="coupon-discount-type" name="discount_type" required>
+                        <option value="percent">Percentage</option>
+                        <option value="fixed">Fixed amount</option>
+                    </select>
+                </div>
+                <div class="admin-modal__field">
+                    <label for="coupon-discount-value">Discount Value</label>
+                    <div class="admin-input-with-prefix">
+                        <span id="coupon-discount-prefix" class="admin-input-with-prefix__symbol">%</span>
+                        <input
+                            id="coupon-discount-value"
+                            name="discount_value"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="e.g. 10"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="admin-modal__field">
+                    <label for="coupon-min-order-quantity">Minimum Order Quantity</label>
+                    <div class="admin-qty-selector" data-coupon-min-order>
+                        <button type="button" class="admin-qty-selector__btn" data-qty-action="decrement" aria-label="Decrease minimum order quantity">−</button>
+                        <input
+                            id="coupon-min-order-quantity"
+                            class="admin-qty-selector__input"
+                            name="min_order_quantity"
+                            type="number"
+                            min="0"
+                            value="0"
+                            readonly
+                        >
+                        <button type="button" class="admin-qty-selector__btn" data-qty-action="increment" aria-label="Increase minimum order quantity">+</button>
+                    </div>
+                    <input type="hidden" id="coupon-min-order-value" name="min_order_value" value="0">
+                    <p class="admin-modal__hint" id="coupon-min-order-hint">0 products (₹0)</p>
+                </div>
+                <div class="admin-modal__field">
+                    <label for="coupon-expiry-date">Expiry Date (optional)</label>
+                    <input id="coupon-expiry-date" name="valid_until" type="date">
+                </div>
+                <div class="admin-modal__actions">
+                    <button type="button" class="admin-modal__btn admin-modal__btn--ghost" data-coupon-modal-close>Cancel</button>
+                    <button type="submit" class="admin-modal__btn">Create Coupon</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-modal" id="coupon-expiry-modal" hidden>
+        <div class="admin-modal__backdrop" data-coupon-expiry-modal-close></div>
+        <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="coupon-expiry-modal-title">
+            <button type="button" class="admin-modal__close" aria-label="Close" data-coupon-expiry-modal-close>&times;</button>
+            <h3 id="coupon-expiry-modal-title" class="admin-modal__title">Update Coupon Expiry</h3>
+            <p class="admin-modal__subtitle" id="coupon-expiry-label"></p>
+            <form id="coupon-expiry-form" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="return_query" value="{{ current_coupons_query }}">
+                <div class="admin-modal__field">
+                    <label for="coupon-expiry-edit-date">Expiry Date</label>
+                    <input id="coupon-expiry-edit-date" name="valid_until" type="date">
+                </div>
+                <div class="admin-modal__field admin-modal__field--checkbox">
+                    <label for="coupon-remove-expiry">
+                        <input id="coupon-remove-expiry" name="remove_expiry" type="checkbox">
+                        <span>Remove expiry</span>
+                    </label>
+                </div>
+                <div class="admin-modal__actions">
+                    <button type="button" class="admin-modal__btn admin-modal__btn--ghost" data-coupon-expiry-modal-close>Cancel</button>
+                    <button type="submit" class="admin-modal__btn">Save Expiry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-modal" id="coupon-status-modal" hidden>
+        <div class="admin-modal__backdrop" data-coupon-status-modal-close></div>
+        <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="coupon-status-modal-title">
+            <button type="button" class="admin-modal__close" aria-label="Close" data-coupon-status-modal-close>&times;</button>
+            <h3 id="coupon-status-modal-title" class="admin-modal__title">Update Coupon Status</h3>
+            <p class="admin-modal__subtitle" id="coupon-status-order-label"></p>
+            <form id="coupon-status-form" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="return_query" value="{{ current_coupons_query }}">
+                <div class="admin-modal__field">
+                    <label for="coupon-status-select">Status</label>
+                    <select id="coupon-status-select" name="coupon_status" required>
+                        <option value="active">Active</option>
+                        <option value="deactive">Deactive</option>
+                    </select>
+                </div>
+                <div class="admin-modal__actions">
+                    <button type="button" class="admin-modal__btn admin-modal__btn--ghost" data-coupon-status-modal-close>Cancel</button>
+                    <button type="submit" class="admin-modal__btn">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-modal" id="location-status-modal" hidden>
+        <div class="admin-modal__backdrop" data-location-status-modal-close></div>
+        <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="location-status-modal-title">
+            <button type="button" class="admin-modal__close" aria-label="Close" data-location-status-modal-close>&times;</button>
+            <h3 id="location-status-modal-title" class="admin-modal__title">Update Location Status</h3>
+            <p class="admin-modal__subtitle" id="location-status-label"></p>
+            <form id="location-status-form" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="return_query" value="{{ current_delivery_locations_query }}">
+                <div class="admin-modal__field">
+                    <label for="location-status-select">Status</label>
+                    <select id="location-status-select" name="location_status" required>
+                        <option value="active">Active</option>
+                        <option value="deactive">Deactive</option>
+                    </select>
+                </div>
+                <div class="admin-modal__actions">
+                    <button type="button" class="admin-modal__btn admin-modal__btn--ghost" data-location-status-modal-close>Cancel</button>
+                    <button type="submit" class="admin-modal__btn">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        window.adminDashboardConfig = {
+            activeSection: "{{ active_section|default:'orders'|escapejs }}",
+            unitPrice: {{ unit_price }}
+        };
+    </script>
+    <script src="{% static 'js/admin-dashboard.js' %}"></script>
+</body>
+</html>

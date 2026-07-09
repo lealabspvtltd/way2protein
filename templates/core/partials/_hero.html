@@ -1,0 +1,47 @@
+{% load static %}
+<section class="hero section" aria-labelledby="hero-headline">
+    <div class="hero__inner container">
+        <div class="hero__pitch">
+            <div class="hero__intro">
+                <h1 class="hero__headline" id="hero-headline">
+                    INDIA LOVES CHAPATI.<br>WE MADE IT HIGH PROTEIN.
+                </h1>
+                <p class="hero__subheadline">
+                    Protein-rich chapati atta that fits your daily chapati routine — without compromising taste.
+                </p>
+            </div>
+            <ul class="hero__points">
+                <li class="hero__point">
+                    <svg class="hero__check" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4 10.5 8 14.5 16 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>100% Plant Protein</span>
+                </li>
+                <li class="hero__point">
+                    <svg class="hero__check" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4 10.5 8 14.5 16 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>GMO Free</span>
+                </li>
+                <li class="hero__point">
+                    <svg class="hero__check" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4 10.5 8 14.5 16 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>No Palm Oil</span>
+                </li>
+            </ul>
+            <a href="#shop" class="hero__cta">Shop Now</a>
+        </div>
+
+        <div class="hero__visual">
+            <img
+                src="{% static 'images/hero-product-placeholder.svg' %}"
+                alt="Stack of Way2Protein chapatis with 80g protein badge"
+                class="hero__image"
+                width="560"
+                height="480"
+            >
+            <span class="hero__badge">80g Protein</span>
+        </div>
+    </div>
+</section>

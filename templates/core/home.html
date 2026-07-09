@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Way2Protein — Protein-Rich Chapati{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/sections/announcement-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/hero.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/features-strip.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/calculator.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/composition.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/comparison.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/testimonials.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/faq.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sections/footer.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/header.js' %}"></script>
+    <script src="{% static 'js/calculator.js' %}"></script>
+    <script src="{% static 'js/composition.js' %}"></script>
+    <script src="{% static 'js/testimonials.js' %}"></script>
+    <script src="{% static 'js/faq.js' %}"></script>
+    <script src="{% static 'js/footer.js' %}"></script>
+{% endblock %}
+
+{% block announcement %}
+    {% include "core/partials/_announcement_bar.html" %}
+{% endblock %}
+
+{% block site_header %}
+    {% include "core/partials/_header.html" %}
+{% endblock %}
+
+{% block content %}
+    {% include "core/partials/_hero.html" %}
+    {% include "core/partials/_features_strip.html" %}
+    {% include "core/partials/_calculator.html" %}
+    {% include "core/partials/_composition.html" %}
+    {% include "core/partials/_comparison.html" %}
+    {% include "core/partials/_testimonials.html" %}
+    {% include "core/partials/_faq.html" %}
+{% endblock %}
+
+{% block site_footer %}
+    {% include "core/partials/_footer.html" %}
+{% endblock %}

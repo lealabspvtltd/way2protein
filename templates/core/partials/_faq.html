@@ -1,0 +1,37 @@
+<section class="faq section{% if faq_variant %} faq--{{ faq_variant }}{% endif %}" id="faq" aria-labelledby="faq-title">
+    <div class="faq__inner container">
+        <h2 class="faq__title" id="faq-title">
+            FREQUENTLY <span class="faq__title-accent">ASKED</span>
+        </h2>
+
+        <div class="faq__list">
+            {% for item in faq_items %}
+            <div class="faq__item">
+                <h3 class="faq__heading">
+                    <button
+                        type="button"
+                        class="faq__trigger"
+                        id="faq-question-{{ forloop.counter }}"
+                        aria-expanded="false"
+                        aria-controls="faq-answer-{{ forloop.counter }}"
+                    >
+                        <span class="faq__question">{{ item.question }}</span>
+                        <span class="faq__icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div
+                    class="faq__panel"
+                    id="faq-answer-{{ forloop.counter }}"
+                    role="region"
+                    aria-labelledby="faq-question-{{ forloop.counter }}"
+                    aria-hidden="true"
+                >
+                    <div class="faq__panel-inner">
+                        <p class="faq__answer">{{ item.answer }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
